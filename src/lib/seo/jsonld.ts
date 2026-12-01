@@ -20,6 +20,17 @@ export const productLd = (p: Product, image?: string) => ({
   "@context": CTX, "@type": "Product", name: p.brandName, model: p.modelCode, description: p.summary, url: abs(`/products/${p.slug}`),
   brand: { "@type": "Brand", name: SITE.name }, category: p.sector, ...(image ? { image: abs(image) } : {}),
 });
+/** Services are quote-based, so there is never an `offers` block or a price. */
+export const serviceLd = (o: { name: string; description: string; path: string; type: string }) => ({
+  "@context": CTX, "@type": "Service", name: o.name, description: o.description, url: abs(o.path), serviceType: o.type,
+  provider: { "@id": `${SITE.url}/#organization` }, areaServed: { "@type": "Country", name: "India" },
+});
+/** Store products: only for PUBLISHED products with a real price. Offer is built from the verified record, never invented. */
+export const storeProductLd = (p: { name: string; sku: string; summary: string; slug: string; brand?: string; pricePaise: number; discountPricePaise?: number; inStock: boolean; image?: string }) => ({
+  "@context": CTX, "@type": "Product", name: p.name, sku: p.sku, description: p.summary, url: abs(`/store/${p.slug}`),
+  ...(p.brand ? { brand: { "@type": "Brand", name: p.brand } } : {}), ...(p.image ? { image: abs(p.image) } : {}),
+  offers: { "@type": "Offer", priceCurrency: "INR", price: ((p.discountPricePaise ?? p.pricePaise) / 100).toFixed(2), availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock", url: abs(`/store/${p.slug}`) },
+});
 export const webPage = (o: { name: string; description: string; path: string; modified: string; about?: string; type?: "WebPage" | "CollectionPage" }) => ({
   "@context": CTX, "@type": o.type ?? "WebPage", name: o.name, description: o.description, url: abs(o.path), dateModified: o.modified,
   inLanguage: "en-IN", isPartOf: { "@id": `${SITE.url}/#website` }, publisher: { "@id": `${SITE.url}/#organization` }, ...(o.about ? { about: o.about } : {}),
@@ -47,11 +58,12 @@ export function validateJsonLd(node: Record<string, any>): string[] {
   if (node["@context"] !== CTX && !node["@graph"]) errs.push("missing @context");
   const need: Record<string, string[]> = {
     Organization: ["name", "url", "logo"], WebSite: ["name", "url"], BreadcrumbList: ["itemListElement"], Product: ["name", "description"],
-    WebPage: ["name", "url"], CollectionPage: ["name", "url"], ItemList: ["itemListElement"], Article: ["headline", "datePublished", "dateModified", "author"],
+    WebPage: ["name", "url"], Service: ["name", "description", "provider"], CollectionPage: ["name", "url"], ItemList: ["itemListElement"], Article: ["headline", "datePublished", "dateModified", "author"],
     TechArticle: ["headline", "datePublished", "dateModified", "author"], DefinedTerm: ["name", "description"],
   };
   if (!need[t]) errs.push(`unexpected @type ${t}`); else for (const k of need[t]) if (node[k] == null) errs.push(`${t}: missing ${k}`);
-  if (t === "Product" && node.offers) errs.push("Product: offers present but prices are indicative");
+  if (t === "Product" && node.offers && !(node.offers.price && node.offers.priceCurrency && node.offers.availability)) errs.push("Product: offers must carry a real price, currency and availability");
+  if (t === "Service" && node.offers) errs.push("Service: services are quote-based, no offers");
   if (t === "Product" && (node.aggregateRating || node.review)) errs.push("Product: ratings/reviews must never be invented");
   if (t === "FAQPage") errs.push("FAQPage is not used on this site");
   if (t === "BreadcrumbList") (node.itemListElement ?? []).forEach((e: any, i: number) => { if (e.position !== i + 1 || !e.name || !String(e.item).startsWith("http")) errs.push(`Breadcrumb item ${i + 1} invalid`); });

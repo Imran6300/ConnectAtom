@@ -4,26 +4,34 @@ import { MobileNav, type NavGroup } from "./MobileNav";
 import { DesktopNav, type DesktopNavItem } from "./DesktopNav";
 import { getSite } from "@/lib/catalogue/site";
 import { SECTORS, SECTOR_META } from "@/lib/catalogue/types";
+import { SERVICES, SOLUTIONS, STORE_CATEGORIES } from "@/lib/divisions";
 
 // Menus are generated from the registry: a new product, industry, application or guide appears here with no edit.
 export async function Header() {
   const site = await getSite();
   const prodCols = SECTORS.map((s) => ({ key: s, label: SECTOR_META[s].label, links: site.sectorProducts(s).map((p) => ({ href: `/products/${p.slug}`, label: p.name })) })).filter((c) => c.links.length);
   const indCols = SECTORS.map((s) => ({ key: s, label: SECTOR_META[s].label, links: site.sectorIndustries(s).map((i) => ({ href: `/industries/${i.slug}`, label: i.name })) })).filter((c) => c.links.length);
-  const apps = site.applications.slice(0, 8).map((a) => ({ href: `/applications/${a.slug}`, label: a.name }));
-  const guides = site.resources.filter((r) => r.type !== "glossary").slice(0, 8).map((r) => ({ href: `/resources/${r.slug}`, label: r.title }));
+  const services = SERVICES.map((s) => ({ href: `/services/${s.slug}`, label: s.name }));
+  const solutions = SOLUTIONS.map((s) => ({ href: `/solutions/${s.slug}`, label: s.name }));
+  const store = STORE_CATEGORIES.map((c) => ({ href: `/store/category/${c.slug}`, label: c.name }));
+  // Applications now lives inside Resources (same URLs). The footer and /applications still list every application.
+  const resourceLinks = [{ href: "/applications", label: "All applications" }, ...site.resources.filter((r) => r.type !== "glossary").slice(0, 8).map((r) => ({ href: `/resources/${r.slug}`, label: r.title }))];
 
   const groups: NavGroup[] = [
+    { title: "Services", href: "/services", links: services },
+    { title: "IoT Solutions", href: "/solutions", links: solutions },
+    { title: "Store", href: "/store", links: store },
     { title: "Products", href: "/products", links: prodCols.flatMap((c) => c.links) },
     { title: "Industries", href: "/industries", links: indCols.flatMap((c) => c.links) },
-    ...(apps.length ? [{ title: "Applications", href: "/applications", links: apps }] : []),
-    ...(guides.length ? [{ title: "Resources", href: "/resources", links: guides }] : []),
+    { title: "Resources", href: "/resources", links: resourceLinks },
   ];
   const items: DesktopNavItem[] = [
+    { type: "list", id: "services", label: "Services", href: "/services", links: services },
+    { type: "list", id: "solutions", label: "IoT Solutions", href: "/solutions", links: solutions },
+    { type: "list", id: "store", label: "Store", href: "/store", links: store },
     { type: "mega", id: "products", label: "Products", href: "/products", cols: prodCols },
     { type: "mega", id: "industries", label: "Industries", href: "/industries", cols: indCols },
-    ...(apps.length ? [{ type: "list" as const, id: "applications", label: "Applications", href: "/applications", links: apps }] : []),
-    ...(guides.length ? [{ type: "list" as const, id: "resources", label: "Resources", href: "/resources", links: guides }] : []),
+    { type: "list", id: "resources", label: "Resources", href: "/resources", links: resourceLinks },
     { type: "link", id: "pricing", label: "Pricing", href: "/pricing" },
   ];
 
@@ -35,7 +43,7 @@ export async function Header() {
         <Link href="/" aria-label="ConnectAtom home" className="shrink-0"><Logo width={150} /></Link>
         <DesktopNav items={items} />
         <div className="flex items-center gap-2">
-          <Link href="/book-pilot" className="btn btn-primary hide-xs !h-10 whitespace-nowrap no-underline">Get a free pilot</Link>
+          <Link href="/book-pilot" className="btn btn-primary hide-xs !h-10 whitespace-nowrap no-underline">Book a pilot</Link>
           <MobileNav groups={groups} />
         </div>
       </div>

@@ -2,7 +2,7 @@ import { SITE } from "@/lib/site";
 import type { Family, PageRow } from "@/lib/catalogue/site";
 
 export const CHUNK = 5000; // a sitemap file may hold 50,000 URLs / 50 MB; chunking at 5,000 means nothing changes at 10x size
-export const FAMILIES: Family[] = ["pages", "products", "industries", "combinations", "applications", "resources"];
+export const FAMILIES: Family[] = ["pages", "products", "industries", "combinations", "applications", "resources", "services", "solutions", "store"];
 export const sitemapName = (f: Family, chunk: number) => `sitemap-${f}${chunk > 0 ? `-${chunk + 1}` : ""}.xml`;
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");

@@ -3,6 +3,7 @@ import { Logo } from "@/components/brand/Logo";
 import { SITE } from "@/lib/site";
 import { getSite } from "@/lib/catalogue/site";
 import { SECTORS, SECTOR_META } from "@/lib/catalogue/types";
+import { SERVICES, SOLUTIONS, STORE_CATEGORIES } from "@/lib/divisions";
 
 // The footer gives every live product, industry and application at least one link from every page of the site (3-click rule).
 export async function Footer() {
@@ -16,7 +17,7 @@ export async function Footer() {
           <Logo width={160} />
           <p className="mt-4 text-sm" style={{ color: "var(--text-body)" }}>{SITE.tagline}<br />{SITE.supportLine}</p>
           <p className="mt-4 text-sm" style={{ color: "var(--text-muted)" }}>{SITE.city}, India<br /><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.phone && <><br />{SITE.phone}</>}</p>
-          <Link href="/book-pilot" className="btn btn-primary mt-6 no-underline">Get a free pilot</Link>
+          <Link href="/book-pilot" className="btn btn-primary mt-6 no-underline">Book a pilot</Link>
         </div>
         <div className="grid gap-8 sm:grid-cols-2 xl:grid-cols-3">
           <nav aria-label="Products"><H>Products</H><ul>{site.products.map((p) => <L key={p.slug} href={`/products/${p.slug}`}>{p.name}</L>)}</ul></nav>
@@ -31,9 +32,14 @@ export async function Footer() {
           </div>
         </div>
         <div className="grid content-start gap-8">
-          <nav aria-label="Company"><H>Company</H><ul><L href="/how-it-works">How it works</L><L href="/pricing">Pricing</L><L href="/security">Security</L><L href="/about">About</L><L href="/partners">Partners</L><L href="/contact">Contact</L></ul></nav>
+          <nav aria-label="Company"><H>Company</H><ul><L href="/how-it-works">How it works</L><L href="/pilot">Pilot terms</L><L href="/pricing">Pricing</L><L href="/security">Security</L><L href="/about">About</L><L href="/partners">Partners</L><L href="/contact">Contact</L></ul></nav>
           <nav aria-label="Legal"><H>Legal</H><ul><L href="/legal/privacy">Privacy policy</L><L href="/legal/terms">Terms of service</L><L href="/login">Sign in</L></ul></nav>
         </div>
+      </div>
+      <div className="container-x grid gap-8 border-t py-10 sm:grid-cols-3" style={{ borderColor: "var(--border)" }}>
+        <nav aria-label="Services"><H>Services</H><ul>{SERVICES.map((s) => <L key={s.slug} href={`/services/${s.slug}`}>{s.name}</L>)}</ul></nav>
+        <nav aria-label="IoT solutions"><H>IoT solutions</H><ul>{SOLUTIONS.map((s) => <L key={s.slug} href={`/solutions/${s.slug}`}>{s.name}</L>)}</ul></nav>
+        <nav aria-label="Store"><H>Hardware store</H><ul><L href="/store">Store home</L>{STORE_CATEGORIES.map((c) => <L key={c.slug} href={`/store/category/${c.slug}`}>{c.name}</L>)}</ul></nav>
       </div>
       <div className="container-x border-t py-5 text-xs" style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}>© {new Date().getFullYear()} ConnectAtom. Prices are indicative and exclude 18% GST. ConnectAtom is a monitoring aid; we make no certification or compliance claims we have not verified for your exact need.</div>
     </footer>

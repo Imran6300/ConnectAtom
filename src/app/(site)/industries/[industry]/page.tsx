@@ -52,7 +52,7 @@ export default async function IndustryPage({ params }: P) {
         title={`${i.name}: monitoring that tells you first`} lede={i.tagline}
         trail={[{ name: "Industries", path: "/industries" }, { name: i.name, path }]}
         meta={<>{products.slice(0, 3).map((p) => <Link key={p.slug} href={`/products/${p.slug}`} className="chip chip-solid no-underline">{p.name}</Link>)}</>}
-        actions={<><ButtonLink href={`/book-pilot?industry=${i.slug}${lead ? `&product=${lead.slug}` : ""}`}>Get a free pilot</ButtonLink><ButtonLink href="#products" kind="secondary">See the products</ButtonLink></>}
+        actions={<><ButtonLink href={`/book-pilot?industry=${i.slug}${lead ? `&product=${lead.slug}` : ""}`}>Book a pilot</ButtonLink><ButtonLink href="#products" kind="secondary">See the products</ButtonLink></>}
         log={i.sample.rows.slice(0, 5).map((x) => `${x.time ?? ""} ${x.label}${x.value ? ` ${x.value}` : ""}`.trim())}
       />
       <div className="container-x grid gap-10 xl:grid-cols-[1fr_200px]">
@@ -91,7 +91,7 @@ export default async function IndustryPage({ params }: P) {
         </div>
         <aside className="hidden xl:block"><div className="sticky top-24 pt-12"><Toc items={toc} /></div></aside>
       </div>
-      <CtaBand industrySlug={i.slug} productSlug={lead?.slug} title={`Try it at your ${i.name.toLowerCase()} site, free for 30 days`} />
+      <CtaBand industrySlug={i.slug} productSlug={lead?.slug} title={`Try it at your ${i.name.toLowerCase()} site for 30 days`} />
     </div>
   );
 }

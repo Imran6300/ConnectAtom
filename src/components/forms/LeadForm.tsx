@@ -8,10 +8,10 @@ import { readOrigin, getFlag } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 
 type Kind = "quote" | "pilot" | "callback" | "contact";
-type Props = { kind?: Kind; productSlug?: string; industrySlug?: string; citySlug?: string; heading?: string; cta?: string; compact?: boolean; contextLabel?: string; products?: { slug: string; name: string }[] };
+type Props = { kind?: Kind; productSlug?: string; industrySlug?: string; citySlug?: string; heading?: string; cta?: string; compact?: boolean; contextLabel?: string; products?: { slug: string; name: string }[]; defaultMessage?: string };
 const SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
 
-function Inner({ kind = "quote", productSlug, industrySlug, citySlug, cta, compact, products = [] }: Props) {
+function Inner({ kind = "quote", productSlug, industrySlug, citySlug, cta, compact, products = [], defaultMessage }: Props) {
   const router = useRouter();
   const path = usePathname();
   const { executeRecaptcha } = useGoogleReCaptcha();
@@ -89,7 +89,7 @@ function Inner({ kind = "quote", productSlug, industrySlug, citySlug, cta, compa
         </div>
       )}
       {kind === "callback" && <div><label className="label" htmlFor="bestTime">Best time to call</label><input id="bestTime" name="bestTime" className="input" placeholder="Weekdays after 4 pm" /></div>}
-      {full && !compact && <div><label className="label" htmlFor="message">Anything we should know?</label><textarea id="message" name="message" className="input" /></div>}
+      {full && !compact && <div><label className="label" htmlFor="message">Anything we should know?</label><textarea id="message" name="message" className="input" defaultValue={defaultMessage} /></div>}
       {/* honeypot: real people never see or fill this */}
       <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden"><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
 
@@ -102,7 +102,7 @@ function Inner({ kind = "quote", productSlug, industrySlug, citySlug, cta, compa
       </div>
       {err && <p className="field-error" role="alert">{err}</p>}
       <div><button className="btn btn-primary" disabled={busy}>{busy ? "Sending..." : cta ?? "Send request"}</button>
-        <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>We reply within 15 minutes in working hours, or by 9 am the next morning.</p></div>
+        <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>We reply the same working day, usually within 2 hours.</p></div>
     </form>
   );
 }

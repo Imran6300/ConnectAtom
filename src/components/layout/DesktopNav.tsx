@@ -109,7 +109,7 @@ export function DesktopNav({ items }: { items: DesktopNavItem[] }) {
   }, [openId]);
 
   return (
-    <nav ref={navRef} aria-label="Main" className="hidden items-center lg:flex">
+    <nav ref={navRef} aria-label="Main" className="hidden items-center xl:flex">
       {items.map((it) => it.type === "link" ? (
         <Link key={it.id} href={it.href} aria-current={pathname === it.href ? "page" : undefined} className="flex h-10 items-center rounded-md px-3 text-sm no-underline transition-colors hover:bg-white/5" style={{ color: pathname === it.href ? "var(--text)" : "var(--text-body)" }}>{it.label}</Link>
       ) : (

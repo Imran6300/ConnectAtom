@@ -3,7 +3,7 @@ import { PageHero, Section, PlanTable, FaqBlock, CtaBand } from "@/components/ma
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { GENERAL_FAQS } from "@/content/plans";
 
-export const metadata = buildMetadata({ title: "Pricing: Monitoring Plans per Device per Month", description: "Starter, Pro and Business plans for ConnectAtom monitoring, from ₹299 per device per month. One-time device price, 30-day money-back pilot.", path: "/pricing" });
+export const metadata = buildMetadata({ title: "Pricing: Monitoring Plans per Device per Month", description: "Starter, Pro and Business plans for ConnectAtom monitoring, from ₹299 per device per month. One-time device price, Paid, refundable 30-day pilot.", path: "/pricing" });
 export default function Pricing() {
   return (
     <>

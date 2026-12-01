@@ -99,6 +99,7 @@ const product: Product = {
   },
   alertExample: "Basement pump room: water detected at 02:14. Check the floor and the drain line.",
   reportName: "Leak event log",
+  deviceTypeKey: "water_leak_v1",
   watchOut: [
     "It is a low-price product. We sell it as a bundle or add-on with the Cold Room and Server Room Monitors, not as a separate push.",
     "A detector sees water only where it is placed. Plan the rope route along where water would run, not just where the pipe is.",

@@ -23,9 +23,8 @@ const DOCS: Record<string, Doc> = {
     body: [
       { h: "What ConnectAtom is", p: ["ConnectAtom is a monitoring aid. It measures conditions and sends alerts. It does not control equipment, and it does not replace your own checks, maintenance or insurance."] },
       { h: "What we do not guarantee", p: ["Alerts depend on power, networks and third-party messaging services that we do not control. We aim for reliable delivery but cannot guarantee that every alert is delivered or that every failure is detected. Readings are indicative unless a probe has a calibration record."] },
-      { h: "Pilot", p: ["The 30-day pilot lets you try ConnectAtom at your site. If it does not work for you within 30 days, you get your money back, as described in your quote."] },
+      { h: "Pilot", p: ["The 30-day pilot is paid and refundable. You pay the pilot fee stated in your quote, try ConnectAtom at your site for 30 days, and the conditions for a refund are written in the same quote."] },
       { h: "Plans and payment", p: ["Plans are charged per device per month or per year, plus GST. Prices on this site are introductory and confirmed in your quote."] },
-      { h: "Limit of liability", p: ["[To be completed after legal review: limit on liability for stock loss and consequential loss.]"] },
     ],
   },
 };

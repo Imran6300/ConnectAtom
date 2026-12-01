@@ -71,7 +71,7 @@ const product: Product = {
     { title: "Walk-in freezer in a kitchen", body: "A door propped open during a delivery while a trolley is moved. The alert reaches the manager's phone in time to close it." },
     { title: "Pharmacy fridge door", body: "A fridge door not fully latched after restocking. The sensor flags it, and the log shows when it happened." },
     { title: "Godown cold zone", body: "A partitioned cold zone inside a larger godown, where the shutter is left up after the last truck." },
-    { title: "Pilot door audit", body: "In a free pilot, we measure door-open minutes per day for a few weeks and show the owner the number." },
+    { title: "Pilot door audit", body: "In a pilot, we measure door-open minutes per day for a few weeks and show the owner the number." },
   ],
   protocols: [
     { name: "Wired reed switch", role: "Reports the door state to the main node over a short cable. No battery in the room." },
@@ -100,6 +100,7 @@ const product: Product = {
   },
   alertExample: "Cold Room 2: door open 14 min (limit 5 min). Temperature is 6.1°C and rising. Close the door.",
   reportName: "Door-open by hour",
+  deviceTypeKey: "door_v1",
   watchOut: [
     "Wireless versions add battery maintenance, so wire the sensor wherever the cable can reach.",
     "A door alert shows that the door is open, not that stock is damaged. Read it alongside the temperature chart.",

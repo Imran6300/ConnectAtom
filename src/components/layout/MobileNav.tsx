@@ -15,7 +15,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
   useEffect(() => {
     if (!open) return;
     const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
-    const mq = window.matchMedia("(min-width: 1024px)");
+    const mq = window.matchMedia("(min-width: 1280px)");
     const grow = () => { if (mq.matches) setOpen(false); };
     document.addEventListener("keydown", esc);
     mq.addEventListener("change", grow);
@@ -26,7 +26,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
   }, [open]);
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button type="button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)} className="btn btn-secondary !h-11 !w-11 !px-0">{open ? <X size={20} /> : <Menu size={20} />}</button>
       {open && (
         <div id="mobile-menu" className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t p-4 pb-8" style={{ background: "var(--ca-ink)", borderColor: "var(--border)" }}>
@@ -43,7 +43,7 @@ export function MobileNav({ groups }: { groups: NavGroup[] }) {
             </details>
           ))}
           <Link onClick={close} href="/pricing" className="block py-3.5 font-semibold no-underline" style={{ color: "var(--text)" }}>Pricing</Link>
-          <Link onClick={close} href="/book-pilot" className="btn btn-primary mt-2 w-full no-underline">Get a free pilot</Link>
+          <Link onClick={close} href="/book-pilot" className="btn btn-primary mt-2 w-full no-underline">Book a pilot</Link>
         </div>
       )}
     </div>

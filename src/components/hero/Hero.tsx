@@ -25,7 +25,7 @@ export function Hero() {
           </h1>
           <p className="lede ca-lede">Live readings and a WhatsApp alert the moment something drifts. Installed and supported for you.</p>
           <CtaRow secondary={{ href: "/how-it-works", label: "See how it works" }} />
-          <p className="ca-assure">30-day money-back pilot. No long contract.</p>
+          <p className="ca-assure">Paid, refundable 30-day pilot. No long contract.</p>
           <ol className="ca-rail" aria-hidden="true">
             {STEPS.map((s) => (
               <li key={s}><i />{s}</li>

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { service, solution } from "@/lib/divisions";
 import { getSite } from "@/lib/catalogue/site";
 import { SECTOR_META } from "@/lib/catalogue/types";
 
@@ -12,6 +13,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ family:
   else if (family === "applications") { const a = site.application(slug); if (!a) return new Response("Not found", { status: 404 }); eyebrow = "Application"; title = a.name; sub = a.job; }
   else if (family === "resources") { const r = site.resource(slug); if (!r) return new Response("Not found", { status: 404 }); eyebrow = r.type === "glossary" ? "Glossary" : "Resource"; title = r.title; sub = r.summary; }
   else if (family === "combinations") { const [is, ps] = slug.split("--"); const i = site.industry(is), p = site.product(ps); if (!i || !p) return new Response("Not found", { status: 404 }); eyebrow = `${p.brandName} | ${i.name}`; title = `${p.name} for ${i.name}`; sub = site.pairFor(is, ps)?.angle ?? p.tagline; }
+  else if (family === "services") { const s = service(slug); if (!s) return new Response("Not found", { status: 404 }); eyebrow = "Custom IoT engineering"; title = s.name; sub = s.summary; }
+  else if (family === "solutions") { const s = solution(slug); if (!s) return new Response("Not found", { status: 404 }); eyebrow = "IoT solution"; title = s.name; sub = s.summary; }
   else return new Response("Not found", { status: 404 });
   const size = title.length > 52 ? 54 : title.length > 34 ? 64 : 76;
   return new ImageResponse(

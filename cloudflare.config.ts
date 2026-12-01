@@ -27,7 +27,7 @@ export default defineConfig({
   ASSETS: bindings.assets(),
   IMAGES: bindings.images(),
   NEXT_PUBLIC_SITE_URL: bindings.text("https://connectatom.com"),
-  NEXT_PUBLIC_LEGAL_REVIEWED: bindings.text("true"),
+  NEXT_PUBLIC_LEGAL_REVIEWED: bindings.text("false"),
   NEXT_PUBLIC_GA_DEBUG: bindings.text("false"),
 },
   }),

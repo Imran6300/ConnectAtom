@@ -66,7 +66,7 @@ export default async function PairPage({ params }: P) {
           <RelatedLinks title={`${p.name} in other industries`} links={[{ href: `/products/${p.slug}`, label: p.name }, ...elsewhere.map((x) => ({ href: `/industries/${x.industrySlug}/${p.slug}`, label: `${p.name} for ${s.industry(x.industrySlug)?.name}` }))]} />
         </div>
       </Band>
-      <CtaBand productSlug={p.slug} industrySlug={i.slug} title={`Try it at your ${i.name.toLowerCase()} free for 30 days`} />
+      <CtaBand productSlug={p.slug} industrySlug={i.slug} title={`Try it at your ${i.name.toLowerCase()} for a 30-day pilot`} />
     </div>
   );
 }

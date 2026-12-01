@@ -10,6 +10,18 @@ export const SITE = {
   legalReviewed: process.env.NEXT_PUBLIC_LEGAL_REVIEWED === "true",
   boilerplate:
     "ConnectAtom builds ready-to-use wireless monitoring for cold rooms, clinics, kitchens, warehouses and small factories in India. Sensors send live readings to a simple dashboard and alert the right person on WhatsApp the moment something drifts. Every system comes with installation help and a clear monthly plan.",
+  /** ONE pilot offer for monitoring solutions: paid and refundable. Never used for store purchases or custom development quotes.
+   *  The fee is not invented: set NEXT_PUBLIC_PILOT_FEE_INR once decided, otherwise copy says it is confirmed in the quote. */
+  pilot: {
+    cta: "Book a pilot",
+    label: "Paid, refundable 30-day pilot",
+    oneLine: "We install a kit at your site. You pay a pilot fee, try it for 30 days, and the refund terms are written in your quote.",
+    feeLine: Number(process.env.NEXT_PUBLIC_PILOT_FEE_INR) > 0
+      ? `Pilot fee ₹${Number(process.env.NEXT_PUBLIC_PILOT_FEE_INR).toLocaleString("en-IN")} plus GST, refundable as set out in your quote.`
+      : "The pilot fee is confirmed in your written quote before anything is installed.",
+  },
+  /** WhatsApp alerts are described as live only after delivery has been tested end to end (set to "true" then). */
+  whatsappAlertsLive: process.env.NEXT_PUBLIC_WHATSAPP_ALERTS_LIVE === "true",
   noticeVersion: "2026-11-v1",
 };
 

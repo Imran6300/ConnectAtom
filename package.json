@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "seed:catalogue": "tsx scripts/seed-catalogue.ts",
-    "validate:content": "tsx scripts/validate-content.ts",
+    "validate:content": "tsx scripts/validate-content.ts --all",
     "audit:site": "tsx scripts/audit-site.ts",
     "build:vinext": "vite build",
     "deploy:response-store": "cf deploy --prebuilt --mode production --worker connectatom-web-response-store",

@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: P) {
     { id: "benefits", label: "Benefits" }, { id: "applications", label: "Applications" }, { id: "industries", label: "Industries" },
     { id: "protocols", label: "Protocols and integrations" }, { id: "docs", label: "Documents" }, { id: "faq", label: "FAQ" },
   ];
-  const cta = live ? { href: `/book-pilot?product=${p.slug}`, label: "Get a free pilot" } : { href: `/early-access?product=${p.slug}`, label: "Register interest" };
+  const cta = live ? { href: `/book-pilot?product=${p.slug}`, label: "Book a pilot" } : { href: `/early-access?product=${p.slug}`, label: "Register interest" };
   return (
     <div data-sector={p.sector}>
       <JsonLd data={[
@@ -124,7 +124,7 @@ export default async function ProductPage({ params }: P) {
         </div>
         <aside className="hidden xl:block"><div className="sticky top-24 pt-12"><Toc items={toc} /></div></aside>
       </div>
-      <CtaBand productSlug={p.slug} title={live ? `Pilot the ${p.name}` : `Tell us you want the ${p.name}`} text={live ? "We install a kit at your site. If it does not work for you, you get your money back." : "It is not on sale yet. Early interest decides what we build next, and you hear first."} />
+      <CtaBand productSlug={p.slug} title={live ? `Pilot the ${p.name}` : `Tell us you want the ${p.name}`} text={live ? "We install a kit at your site. You pay a pilot fee, try it for 30 days, and the refund terms are written in your quote." : "It is not on sale yet. Early interest decides what we build next, and you hear first."} />
     </div>
   );
 }

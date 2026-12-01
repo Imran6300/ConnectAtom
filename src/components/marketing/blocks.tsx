@@ -31,7 +31,7 @@ export function PageHero({ eyebrow, title, lede, children, aside }: { eyebrow?: 
   );
 }
 
-export const CtaRow = ({ primary = { href: "/book-pilot", label: "Get a free pilot" }, secondary }: { primary?: { href: string; label: string }; secondary?: { href: string; label: string } }) => (
+export const CtaRow = ({ primary = { href: "/book-pilot", label: "Book a pilot" }, secondary }: { primary?: { href: string; label: string }; secondary?: { href: string; label: string } }) => (
   <div className="mt-7 flex flex-wrap gap-3">
     <Link href={primary.href} className="btn btn-primary no-underline">{primary.label}</Link>
     {secondary && <Link href={secondary.href} className="btn btn-secondary no-underline">{secondary.label}</Link>}
@@ -39,7 +39,7 @@ export const CtaRow = ({ primary = { href: "/book-pilot", label: "Get a free pil
 );
 
 export function ProofStrip() {
-  const items = ["30-day money-back pilot", "Installed and supported for you", "WhatsApp alerts to the right person", "One simple monthly plan"];
+  const items = ["Paid, refundable 30-day pilot", "Installed and supported for you", "WhatsApp alerts to the right person", "One simple monthly plan"];
   return (
     <div className="border-y" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
       <ul className="container-x grid gap-3 py-5 text-sm font-medium sm:grid-cols-2 lg:grid-cols-4" style={{ color: "var(--text)" }}>
@@ -155,12 +155,12 @@ export function RelatedLinks({ title, links }: { title: string; links: { href: s
   );
 }
 
-export function CtaBand({ title = "Try it free for 30 days", text = "We install a kit at your site. If it does not work for you, you get your money back.", productSlug, industrySlug }: { title?: string; text?: string; productSlug?: string; industrySlug?: string }) {
+export function CtaBand({ title = "Pilot it at your site for 30 days", text = "We install a kit at your site. You pay a pilot fee, try it for 30 days, and the refund terms are written in your quote.", productSlug, industrySlug }: { title?: string; text?: string; productSlug?: string; industrySlug?: string }) {
   return (
     <Section dark>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div><Eyebrow>Free pilot</Eyebrow><h2>{title}</h2><p className="lede">{text}</p><ul className="mt-4 space-y-2 text-sm" style={{ color: "var(--text-body)" }}><li className="flex gap-2"><LineChart size={16} aria-hidden /> Live readings on your phone</li><li className="flex gap-2"><Bell size={16} aria-hidden /> WhatsApp alerts that name the problem</li></ul></div>
-        <div className="card"><LeadForm kind="pilot" productSlug={productSlug} industrySlug={industrySlug} cta="Get a free pilot" compact /></div>
+        <div><Eyebrow>Paid, refundable pilot</Eyebrow><h2>{title}</h2><p className="lede">{text}</p><ul className="mt-4 space-y-2 text-sm" style={{ color: "var(--text-body)" }}><li className="flex gap-2"><LineChart size={16} aria-hidden /> Live readings on your phone</li><li className="flex gap-2"><Bell size={16} aria-hidden /> WhatsApp alerts that name the problem</li></ul></div>
+        <div className="card"><LeadForm kind="pilot" productSlug={productSlug} industrySlug={industrySlug} cta="Book a pilot" compact /></div>
       </div>
     </Section>
   );

@@ -6,7 +6,7 @@ export const PLANS: Plan[] = [
   { key: "business", name: "Business", monthly: 799, annual: 7990, rows: { Alerts: "Everything in Pro, plus on-call schedule", "Data kept": "3 years", Reports: "Audit-ready reports with calibration records", Users: "Unlimited", "API and webhooks": "Yes", Support: "Priority, onboarding visit, response target" } },
 ];
 export const GENERAL_FAQS = [
-  { q: "What is the 30-day pilot?", a: "We install a kit at your site. If it does not work for you in 30 days, you get your money back. That is the whole offer." },
+  { q: "What is the 30-day pilot?", a: "We install a kit at your site. You pay a pilot fee, try it for 30 days, and the refund terms are written in your quote. The fee is confirmed before anything is installed." },
   { q: "Do I pay for the device and the plan?", a: "Yes. You pay once for the device, then a monthly plan per device for the dashboard, alerts, reports and support." },
   { q: "Who installs it?", a: "We help you install it, in person in Hyderabad and by video elsewhere. Installation help is part of every system." },
   { q: "Where do alerts go?", a: "To the people you choose, in the order you choose, on WhatsApp and email on every plan. SMS and voice calls are on Pro and Business." },

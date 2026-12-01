@@ -6,8 +6,9 @@ import { loadCatalogue } from "./repo";
 import type { Application, Catalogue, Fit, Industry, Product, Resource, SectorKey } from "./types";
 import { runGate, type GateResult } from "@/lib/seo/gate";
 import { abs } from "@/lib/site";
+import { SERVICES, SOLUTIONS, STORE_CATEGORIES, visibleProducts, publishedProducts, publishedInCategory } from "@/lib/divisions";
 
-export type Family = "pages" | "products" | "industries" | "combinations" | "applications" | "resources";
+export type Family = "pages" | "products" | "industries" | "combinations" | "applications" | "resources" | "services" | "solutions" | "store";
 export type PageRow = {
   url: string; family: Family; template: string; title: string; description?: string;
   indexable: boolean; state: "published" | "draft" | "noindex"; reasons: string[];
@@ -15,7 +16,7 @@ export type PageRow = {
 };
 
 /** Minimum unique words before a record may be indexed. Starting values; tune from Search Console. */
-export const MIN_WORDS: Record<string, number> = { product: 700, industry: 700, application: 250, guide: 600, technical: 600, comparison: 500, research: 600, glossary: 80 };
+export const MIN_WORDS: Record<string, number> = { product: 700, industry: 700, application: 250, guide: 600, technical: 600, comparison: 500, research: 600, glossary: 80, service: 400, solution: 400, "store-product": 250 };
 
 const flat = (o: unknown): string[] => typeof o === "string" ? [o] : Array.isArray(o) ? o.flatMap(flat) : o && typeof o === "object" ? Object.values(o as object).flatMap(flat) : [];
 export const wordCount = (o: unknown) => flat(o).join(" ").split(/\s+/).filter(Boolean).length;
@@ -26,7 +27,7 @@ const STATIC_PAGES: [string, string, string, string][] = [
   ["/", "home", "Home", "2026-11-26"], ["/products", "hub", "Products", ""], ["/industries", "hub", "Industries", ""], ["/applications", "hub", "Applications", ""], ["/resources", "hub", "Resources", ""],
   ["/pricing", "company", "Pricing", "2026-11-26"], ["/how-it-works", "company", "How it works", "2026-11-26"], ["/security", "company", "Security", "2026-11-22"],
   ["/about", "company", "About", "2026-11-22"], ["/contact", "company", "Contact", "2026-11-22"], ["/partners", "company", "Partners", "2026-11-22"],
-  ["/tools", "hub", "Tools", "2026-11-22"], ["/tools/spoilage-cost-calculator", "tool", "Spoilage cost calculator", "2026-11-22"],
+  ["/tools", "hub", "Tools", "2026-11-22"], ["/services", "hub", "Services", "2026-11-28"], ["/solutions", "hub", "IoT solutions", "2026-11-28"], ["/pilot", "company", "Paid 30-day pilot", "2026-11-28"], ["/tools/spoilage-cost-calculator", "tool", "Spoilage cost calculator", "2026-11-22"],
   ["/legal/privacy", "legal", "Privacy policy", "2026-11-22"], ["/legal/terms", "legal", "Terms of service", "2026-11-22"],
 ];
 
@@ -128,6 +129,29 @@ export function buildSite(cat: Catalogue) {
   for (const r of resources) {
     const wc = wordCount(r.sections) + wordCount(r.answer), min = MIN_WORDS[r.type] ?? 400;
     add({ url: `/resources/${r.slug}`, family: "resources", template: r.type, title: r.title, description: r.summary, lastmod: r.updatedAt.slice(0, 10), wordCount: wc, entity: { type: "resource", slug: r.slug }, noindex: r.seo?.noindex, canonicalOverride: r.seo?.canonicalOverride, reasons: wc < min ? [`thin: ${wc} words (min ${min})`] : [] });
+  }
+  // ---- divisions: services and solutions are indexable when they pass the same word gate as everything else
+  for (const s of SERVICES) {
+    const wc = wordCount(s), min = MIN_WORDS.service;
+    add({ url: `/services/${s.slug}`, family: "services", template: "service", title: s.name, description: s.summary, lastmod: s.updatedAt, wordCount: wc, entity: { type: "service", slug: s.slug }, reasons: wc < min ? [`thin: ${wc} words (min ${min})`] : [] });
+  }
+  for (const s of SOLUTIONS) {
+    const wc = wordCount(s), min = MIN_WORDS.solution;
+    add({ url: `/solutions/${s.slug}`, family: "solutions", template: "solution", title: s.name, description: s.summary, lastmod: s.updatedAt, wordCount: wc, entity: { type: "solution", slug: s.slug }, reasons: wc < min ? [`thin: ${wc} words (min ${min})`] : [] });
+  }
+  // ---- store: a hub or category with nothing published is a "coming soon" page for people, not for search engines
+  const noStock = publishedProducts().length === 0;
+  add({ url: "/store", family: "store", template: "store-hub", title: "Hardware store", description: "Electronics and IoT hardware: boards, sensors, modules and enclosures.", lastmod: "2026-11-28", wordCount: 0, reasons: noStock ? ["no published products yet"] : [] });
+  for (const c of STORE_CATEGORIES) {
+    const none = publishedInCategory(c.slug).length === 0;
+    add({ url: `/store/category/${c.slug}`, family: "store", template: "store-category", title: c.name, description: c.summary, lastmod: c.updatedAt, wordCount: wordCount(c), entity: { type: "store-category", slug: c.slug }, reasons: none ? ["category has no published products yet"] : [] });
+  }
+  for (const p of visibleProducts()) {
+    const wc = wordCount(p), min = MIN_WORDS["store-product"];
+    const reasons: string[] = [];
+    if (p.status !== "published") reasons.push("coming soon: not for the index");
+    if (wc < min) reasons.push(`thin: ${wc} words (min ${min})`);
+    add({ url: `/store/${p.slug}`, family: "store", template: "store-product", title: p.name, description: p.summary, lastmod: p.updatedAt, wordCount: wc, entity: { type: "store-product", slug: p.slug }, reasons });
   }
   // one row per canonical URL: a duplicate URL can never reach a sitemap
   const seen = new Set<string>(); const dupes: string[] = [];

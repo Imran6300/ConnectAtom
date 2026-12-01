@@ -101,6 +101,7 @@ const product: Product = {
   },
   alertExample: "Bulk Cooler 1: 12.0°C after 90 min (target 4°C). Check the compressor and the agitator.",
   reportName: "Shift chilling report",
+  deviceTypeKey: "dairy_v1",
   watchOut: [
     "A food-grade, washdown-resistant probe housing is required. The probe must survive cleaning and be safe in contact with milk.",
     "Target temperature and time allowed are the numbers you set. Check which rules apply to you before choosing them.",
