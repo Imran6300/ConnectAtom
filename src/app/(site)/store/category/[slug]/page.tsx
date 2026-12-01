@@ -5,11 +5,13 @@ import { PageHero, Section } from "@/components/marketing/blocks";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { itemList, webPage } from "@/lib/seo/jsonld";
-import { STORE_CATEGORIES, storeCategory, productsInCategory, service, solution } from "@/lib/divisions";
+import { STORE_CATEGORIES, storeCategory, service, solution } from "@/lib/divisions";
+import { fetchProducts, safe } from "@/lib/store/server";
 import { Bullets, EnquiryBand, LinkCards, H2 } from "@/components/divisions/blocks";
 import { StoreProductCard } from "@/components/divisions/store";
 
 export const dynamicParams = false;
+export const revalidate = 60;
 export const generateStaticParams = () => STORE_CATEGORIES.map((c) => ({ slug: c.slug }));
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const c = storeCategory((await params).slug); if (!c) return {};
@@ -18,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Category({ params }: { params: Promise<{ slug: string }> }) {
   const c = storeCategory((await params).slug); if (!c) notFound();
-  const items = productsInCategory(c.slug);
+  const items = await safe(fetchProducts({ category: c.slug }), []);
   const path = `/store/category/${c.slug}`;
   return (
     <>

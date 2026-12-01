@@ -4,6 +4,7 @@ import { MobileNav, type NavGroup } from "./MobileNav";
 import { DesktopNav, type DesktopNavItem } from "./DesktopNav";
 import { getSite } from "@/lib/catalogue/site";
 import { SECTORS, SECTOR_META } from "@/lib/catalogue/types";
+import { CartLink } from "@/components/store/CartLink";
 import { SERVICES, SOLUTIONS, STORE_CATEGORIES } from "@/lib/divisions";
 
 // Menus are generated from the registry: a new product, industry, application or guide appears here with no edit.
@@ -43,6 +44,7 @@ export async function Header() {
         <Link href="/" aria-label="ConnectAtom home" className="shrink-0"><Logo width={150} /></Link>
         <DesktopNav items={items} />
         <div className="flex items-center gap-2">
+          <CartLink />
           <Link href="/book-pilot" className="btn btn-primary hide-xs !h-10 whitespace-nowrap no-underline">Book a pilot</Link>
           <MobileNav groups={groups} />
         </div>

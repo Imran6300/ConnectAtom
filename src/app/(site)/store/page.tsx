@@ -4,15 +4,19 @@ import { PageHero, Section } from "@/components/marketing/blocks";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { itemList, webPage } from "@/lib/seo/jsonld";
-import { STORE_CATEGORIES, publishedProducts, publishedInCategory, storeCategory } from "@/lib/divisions";
+import { STORE_CATEGORIES, storeCategory } from "@/lib/divisions";
+import { fetchProducts, safe } from "@/lib/store/server";
+
+export const revalidate = 60; // product list comes from the database
 import { EnquiryBand } from "@/components/divisions/blocks";
 import { StoreProductCard } from "@/components/divisions/store";
 
 const DESC = "ConnectAtom hardware store for IoT builders: development boards, sensors, modules, power and enclosures. Opening soon; every listing will be verified.";
 export const generateMetadata = () => metaFor({ title: "IoT Hardware Store: Boards, Sensors and Modules", short: "IoT Hardware Store", description: DESC, path: "/store" });
 
-export default function Store() {
-  const live = publishedProducts();
+export default async function Store() {
+  const live = (await safe(fetchProducts({ limit: 60 }), [])).filter((p) => p.status === "published");
+  const publishedInCategory = (slug: string) => live.filter((p) => p.category === slug);
   return (
     <>
       <JsonLd data={[webPage({ name: "ConnectAtom hardware store", description: DESC, path: "/store", modified: "2026-11-28", type: "CollectionPage" }), itemList("Store categories", STORE_CATEGORIES.map((c) => ({ name: c.name, path: `/store/category/${c.slug}` })))]} />

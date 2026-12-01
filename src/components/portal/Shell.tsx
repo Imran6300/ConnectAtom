@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-import { Activity, Bell, BookUser, Building2, CreditCard, FileText, LayoutDashboard, LogOut, Menu, Settings, SlidersHorizontal, Users, X, Cpu } from "lucide-react";
+import { Activity, Bell, BookUser, Boxes, Building2, CreditCard, FileText, LayoutDashboard, LogOut, Menu, Package, Receipt, Settings, ShoppingBag, SlidersHorizontal, Tags, Users, X, Cpu } from "lucide-react";
 import { LogoIcon, Logo } from "@/components/brand/Logo";
 import { LiveProvider } from "./live";
 import { useAppDispatch, useSession } from "@/store/StoreProvider";
@@ -22,7 +22,9 @@ const NAV = [
 ];
 const ADMIN_NAV = [
   { href: "/admin", label: "Overview", icon: Activity, exact: true }, { href: "/admin/leads", label: "Leads", icon: BookUser }, { href: "/admin/accounts", label: "Accounts", icon: Building2 },
-  { href: "/admin/devices", label: "Fleet", icon: Cpu }, { href: "/admin/pages", label: "Pages and SEO", icon: FileText }, { href: "/admin/audit", label: "Audit log", icon: Settings },
+  { href: "/admin/devices", label: "Fleet", icon: Cpu },
+  { href: "/admin/store", label: "Store", icon: ShoppingBag, exact: true }, { href: "/admin/store/orders", label: "Store orders", icon: Receipt }, { href: "/admin/store/products", label: "Products", icon: Package },
+  { href: "/admin/store/inventory", label: "Inventory", icon: Boxes }, { href: "/admin/store/categories", label: "Categories", icon: Tags }, { href: "/admin/store/payments", label: "Payments", icon: CreditCard }, { href: "/admin/pages", label: "Pages and SEO", icon: FileText }, { href: "/admin/audit", label: "Audit log", icon: Settings },
 ];
 
 export function Shell({ children, admin }: { children: React.ReactNode; admin?: boolean }) {

@@ -6,7 +6,9 @@ import { loadCatalogue } from "./repo";
 import type { Application, Catalogue, Fit, Industry, Product, Resource, SectorKey } from "./types";
 import { runGate, type GateResult } from "@/lib/seo/gate";
 import { abs } from "@/lib/site";
-import { SERVICES, SOLUTIONS, STORE_CATEGORIES, visibleProducts, publishedProducts, publishedInCategory } from "@/lib/divisions";
+import { SERVICES, SOLUTIONS, STORE_CATEGORIES, visibleProducts } from "@/lib/divisions";
+import type { StoreProduct } from "@/lib/divisions/types";
+import { fetchAllProducts, safe } from "@/lib/store/server";
 
 export type Family = "pages" | "products" | "industries" | "combinations" | "applications" | "resources" | "services" | "solutions" | "store";
 export type PageRow = {
@@ -33,7 +35,10 @@ const STATIC_PAGES: [string, string, string, string][] = [
 
 export type Site = ReturnType<typeof buildSite>;
 
-export function buildSite(cat: Catalogue) {
+/** storeItems: the store catalogue. In the running site it comes from the database (Phase 2); scripts default to the Phase 1 content file. */
+export function buildSite(cat: Catalogue, storeItems: StoreProduct[] = visibleProducts()) {
+  const publishedProducts = () => storeItems.filter((p) => p.status === "published");
+  const publishedInCategory = (slug: string) => publishedProducts().filter((p) => p.category === slug);
   const live = <T extends { status: string }>(xs: T[]) => xs.filter((x) => x.status === "live");
   const products = live(cat.products).sort((a, b) => a.num - b.num);
   const industries = live(cat.industries);
@@ -146,7 +151,7 @@ export function buildSite(cat: Catalogue) {
     const none = publishedInCategory(c.slug).length === 0;
     add({ url: `/store/category/${c.slug}`, family: "store", template: "store-category", title: c.name, description: c.summary, lastmod: c.updatedAt, wordCount: wordCount(c), entity: { type: "store-category", slug: c.slug }, reasons: none ? ["category has no published products yet"] : [] });
   }
-  for (const p of visibleProducts()) {
+  for (const p of storeItems) {
     const wc = wordCount(p), min = MIN_WORDS["store-product"];
     const reasons: string[] = [];
     if (p.status !== "published") reasons.push("coming soon: not for the index");
@@ -171,4 +176,4 @@ export function buildSite(cat: Catalogue) {
 }
 
 /** Per-request memo of the derived site; the underlying catalogue is cached by the repository. */
-export const getSite = cache(async () => buildSite(await loadCatalogue()));
+export const getSite = cache(async () => buildSite(await loadCatalogue(), await safe(fetchAllProducts(), [])));
