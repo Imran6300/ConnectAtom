@@ -557,7 +557,7 @@ Payments                    Razorpay Subscriptions plus webhooks              De
 Messaging                   WhatsApp Business Cloud API (through a            Compare provider pricing; message costs are your main
                             provider or direct), an SMS provider with         variable cost.
                             DLT registration, a voice-call provider, email
-                            via Resend or SES
+                            via Brevo
 
 Hosting                     A VPS or cloud region in India for the broker     Lower latency and simpler data-residency story.
                             and API, managed Atlas cluster

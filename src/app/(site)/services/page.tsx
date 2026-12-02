@@ -26,9 +26,9 @@ export default function Services() {
         </ul>
       </Section>
       <Section className="!pt-0"><div className="max-w-3xl"><h2 className="section-title mb-4">How we work</h2>
-        <p>Services are separate from our ready-to-deploy monitoring products. If you want a cold room or warehouse monitored today, see our <Link href="/solutions">IoT solutions</Link>. If you need something that does not exist yet, this is the place to start.</p>
+        <p>Services are separate from our ready-to-deploy monitoring products. If you want a cold room or warehouse monitored today, see our <Link href="/solutions">IoT solutions</Link>. If you need something that does not exist yet, this is the place to start. Need a monitoring system built around your site? Ask about <Link href="/service-enquiry?service=custom-monitoring-solutions">custom monitoring solutions</Link>.</p>
         <p className="mt-3">We do not publish fixed prices for engineering. After a short call we send a written quote with scope, deliverables and timeline, and we ask for a deposit on custom work. Where we show examples, we say whether they are demonstrations, prototypes or our own reference work, and we never present them as customer projects.</p></div></Section>
-      <EnquiryBand title="Tell us what you need to build" text="A few lines about the device, the site and the timeline are enough to start. We reply the same working day, usually within 2 hours." actions={[{ href: "/get-quote?need=Custom%20IoT%20project", label: "Request a quote" }, { href: "/contact", label: "Talk to us", kind: "secondary" }]} />
+      <EnquiryBand title="Tell us what you need to build" text="A few lines about the device, the site and the timeline are enough to start. We reply the same working day, usually within 2 hours." actions={[{ href: "/service-enquiry", label: "Start an enquiry" }, { href: "/contact", label: "Talk to us", kind: "secondary" }]} />
     </>
   );
 }

@@ -12,7 +12,8 @@
     "audit:site": "tsx scripts/audit-site.ts",
     "build:vinext": "vite build",
     "deploy:response-store": "cf deploy --prebuilt --mode production --worker connectatom-web-response-store",
-    "deploy:vinext": "vinext-cloudflare deploy"
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "test:unit": "tsx --test scripts/tests/*.test.ts"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.5.0",

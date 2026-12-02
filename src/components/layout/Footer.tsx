@@ -4,6 +4,7 @@ import { SITE } from "@/lib/site";
 import { getSite } from "@/lib/catalogue/site";
 import { SECTORS, SECTOR_META } from "@/lib/catalogue/types";
 import { SERVICES, SOLUTIONS, STORE_CATEGORIES } from "@/lib/divisions";
+import { ConsentSettingsLink } from "@/components/analytics/ConsentBanner";
 
 // The footer gives every live product, industry and application at least one link from every page of the site (3-click rule).
 export async function Footer() {
@@ -33,7 +34,7 @@ export async function Footer() {
         </div>
         <div className="grid content-start gap-8">
           <nav aria-label="Company"><H>Company</H><ul><L href="/how-it-works">How it works</L><L href="/pilot">Pilot terms</L><L href="/pricing">Pricing</L><L href="/security">Security</L><L href="/about">About</L><L href="/partners">Partners</L><L href="/contact">Contact</L></ul></nav>
-          <nav aria-label="Legal"><H>Legal</H><ul><L href="/legal/privacy">Privacy policy</L><L href="/legal/terms">Terms of service</L><L href="/login">Sign in</L></ul></nav>
+          <nav aria-label="Legal"><H>Legal</H><ul><L href="/legal/privacy">Privacy policy</L><L href="/legal/terms">Terms of service</L><L href="/login">Sign in</L><ConsentSettingsLink /></ul></nav>
         </div>
       </div>
       <div className="container-x grid gap-8 border-t py-10 sm:grid-cols-3" style={{ borderColor: "var(--border)" }}>

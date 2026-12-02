@@ -1,8 +1,9 @@
 "use client";
 import Script from "next/script";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { GA_ENABLED, GA_ID, initGtag, trackEvent, trackPageView } from "@/lib/analytics";
+import { CONSENT_EVENT, analyticsAllowed, deleteAnalyticsCookies } from "@/lib/consent";
 
 // Sends a page_view on first load and on every client-side navigation (the App Router does not reload the page).
 function RouteTracker() {
@@ -31,7 +32,8 @@ function ClickTracker() {
       const text = (tagged ?? a)?.getAttribute("aria-label") || (tagged ?? a)?.textContent?.trim().replace(/\s+/g, " ").slice(0, 80) || undefined;
       const base = { link_text: text, page_path: window.location.pathname };
 
-      if (tagged?.dataset.event) { trackEvent(tagged.dataset.event, { ...base, event_label: tagged.dataset.eventLabel, link_url: a?.href }); return; }
+      // data-service (a service slug) is the only extra attribute passed on: it is a page identifier, never personal data
+      if (tagged?.dataset.event) { trackEvent(tagged.dataset.event, { ...base, event_label: tagged.dataset.eventLabel, service_slug: tagged.dataset.service, link_url: a?.href }); return; }
       if (!a) return;
       const href = a.getAttribute("href") ?? "";
       if (href.startsWith("tel:")) return trackEvent("click_call", base);
@@ -48,8 +50,15 @@ function ClickTracker() {
 }
 
 export function Analytics() {
-  useEffect(() => { initGtag(); }, []);
-  if (!GA_ENABLED) return null;
+  // Nothing loads, and no event is queued, until the visitor has agreed (see lib/consent.ts). Withdrawing consent stops tracking and removes the cookies.
+  const [allowed, setAllowed] = useState(false);
+  useEffect(() => {
+    const sync = () => { const ok = analyticsAllowed(); setAllowed(ok); if (ok) initGtag(); else deleteAnalyticsCookies(); };
+    sync();
+    window.addEventListener(CONSENT_EVENT, sync);
+    return () => window.removeEventListener(CONSENT_EVENT, sync);
+  }, []);
+  if (!GA_ENABLED || !allowed) return null;
   return (
     <>
       <Script id="ga4-lib" src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`} strategy="afterInteractive" />

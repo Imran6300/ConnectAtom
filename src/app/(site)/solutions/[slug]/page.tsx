@@ -25,7 +25,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
   const pilotable = s.status === "pilot-ready" || s.status === "available";
   const primary = pilotable
     ? { href: `/book-pilot${product ? `?product=${product.slug}` : ""}`, label: SITE.pilot.cta }
-    : s.productSlug ? { href: `/early-access?product=${s.productSlug}`, label: "Register interest" } : { href: `/get-quote?need=${encodeURIComponent(s.name)}`, label: "Request a custom build" };
+    : s.productSlug ? { href: `/early-access?product=${s.productSlug}`, label: "Register interest" } : { href: `/service-enquiry?service=custom-monitoring-solutions&from=${s.slug}`, label: "Request a custom build" };
   const quote = { href: `/get-quote?need=${encodeURIComponent(s.name)}`, label: "Request a quote" };
   const demo = { href: "/contact", label: "Ask for a demo" };
   const related = s.relatedProducts.map((x) => site.product(x)).filter((x): x is NonNullable<typeof x> => !!x);

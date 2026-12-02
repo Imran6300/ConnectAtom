@@ -5,7 +5,7 @@ import { SITE } from "@/lib/site";
 // Private pages are protected by login and noindex; here we only steer crawlers away from the API, accounts and forms.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/dashboard", "/admin", "/get-quote", "/book-pilot", "/thank-you", "/login", "/register", "/forgot-password", "/reset-password"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/api/", "/dashboard", "/admin", "/get-quote", "/service-enquiry", "/book-pilot", "/thank-you", "/login", "/register", "/forgot-password", "/reset-password"] }],
     sitemap: `${SITE.url}/sitemap-index.xml`,
   };
 }

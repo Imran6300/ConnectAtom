@@ -1,0 +1,13 @@
+// "What to put in your brief": prompts that make the first reply faster. Advice for the customer, not claims about ConnectAtom.
+export const SERVICE_BRIEFS: Record<string, string[]> = {
+  "iot-hardware-development": ["What it must measure, how accurately, and over what range", "Where it will live: temperature, moisture, vibration, outdoors or indoors", "How it is powered: mains, battery or solar", "How many units, and whether a prototype is enough"],
+  "embedded-firmware-development": ["The microcontroller or board you already have, if any", "Sensors and interfaces to read (I2C, SPI, RS485, analogue)", "How it should report, and what should happen when the network drops", "Whether devices will need over-the-air updates"],
+  "iot-dashboard-development": ["Who will use it and the decisions they make with the data", "Where the data comes from today (devices, a database, an API)", "Roles needed: owner, staff, read-only, separate customers", "Reports or exports your team prepares by hand now"],
+  "iot-backend-cloud-development": ["What sends data (devices, gateways, third-party systems) and how often", "Expected number of devices and readings per day", "Alert rules and who must be told", "Where it must run and any systems it must connect to"],
+  "industrial-iot-development": ["The machine or process, and what is currently measured by hand", "Existing PLCs, meters or protocols such as Modbus or RS485", "Site conditions: power, network, enclosures, safety rules", "Whether the system may only observe, or must also control"],
+  "pcb-design-development": ["What the board must do and what it connects to", "Size limits, connectors and power input", "Your schematic or reference design if one exists", "Prototype quantity, and whether assembly is needed"],
+  "3d-cad-enclosure-design": ["What goes inside: board size, sensors, battery, connectors", "Where it is mounted and the environment (dust, water, heat)", "Quantity and how it will be made (3D printed or another process)", "Any drawings or STEP files of the parts that must fit"],
+  "iot-mvp-prototyping": ["The problem you want to prove and who you will show it to", "What a first version must do, and what can wait", "Your target date for a demonstration or pilot", "Parts of the system you already have"],
+  "iot-system-integration": ["The systems that must talk to each other", "What is not working today, and where data is lost or re-typed", "Access you can give us to documentation or test systems", "What a good result looks like"],
+  "custom-monitoring-solutions": ["What you need to watch and why it matters if it goes wrong", "How many locations and measurement points", "Who should be alerted, and how", "Whether one of our ready-to-deploy solutions nearly fits"],
+};

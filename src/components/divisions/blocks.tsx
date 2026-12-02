@@ -75,7 +75,7 @@ export function NoteList({ items }: { items: { name: string; note: string }[] })
 
 export { TitleBody };
 
-/** Enquiry band. Service quotes use the existing quote form for now (Phase 3 adds the full service enquiry form). */
+/** Call-to-action band (used by hub and solution pages; service pages embed the enquiry form directly). */
 export function EnquiryBand({ title, text, actions }: { title: string; text: string; actions: { href: string; label: string; kind?: "primary" | "secondary" }[] }) {
   return (
     <Section dark>
