@@ -40,3 +40,6 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Ignore ZIP files
+*.zip
