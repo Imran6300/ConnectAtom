@@ -27,8 +27,6 @@ export default defineConfig({
   ASSETS: bindings.assets(),
   IMAGES: bindings.images(),
   NEXT_PUBLIC_SITE_URL: bindings.text("https://connectatom.com"),
-  // Server-side calls (store catalogue, session check). Without this the Worker would fall back to a default; keep it explicit.
-  BACKEND_URL: bindings.text("https://api.connectatom.com"),
   NEXT_PUBLIC_LEGAL_REVIEWED: bindings.text("false"),
   NEXT_PUBLIC_GA_DEBUG: bindings.text("false"),
 },
