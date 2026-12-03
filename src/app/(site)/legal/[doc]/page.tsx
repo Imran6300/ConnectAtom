@@ -23,8 +23,30 @@ const DOCS: Record<string, Doc> = {
     body: [
       { h: "What ConnectAtom is", p: ["ConnectAtom is a monitoring aid. It measures conditions and sends alerts. It does not control equipment, and it does not replace your own checks, maintenance or insurance."] },
       { h: "What we do not guarantee", p: ["Alerts depend on power, networks and third-party messaging services that we do not control. We aim for reliable delivery but cannot guarantee that every alert is delivered or that every failure is detected. Readings are indicative unless a probe has a calibration record."] },
-      { h: "Pilot", p: ["The 30-day pilot is paid and refundable. You pay the pilot fee stated in your quote, try ConnectAtom at your site for 30 days, and the conditions for a refund are written in the same quote."] },
-      { h: "Plans and payment", p: ["Plans are charged per device per month or per year, plus GST. Prices on this site are introductory and confirmed in your quote."] },
+      { h: "Pilot", p: ["The 30-day pilot is a paid pilot. The pilot fee and any refund conditions are written in the quote we send you, and that quote applies."] },
+      { h: "Plans and payment", p: ["Plans are charged per device per month or per year, plus GST. Prices shown on this site are indicative until they are confirmed in your quote or order."] },
+      { h: "Store orders", p: ["Orders from the store are subject to the Refund and cancellation, Shipping and Warranty pages. You accept them at checkout."] },
+    ],
+  },
+  refunds: {
+    title: "Refund and Cancellation Policy", desc: "How to cancel an order or ask for a refund on ConnectAtom store purchases.",
+    body: [
+      { h: "Cancelling an order", p: [`To cancel or ask for a refund, write to ${SITE.email} with your order number. We will tell you whether the order can still be cancelled, based on whether it has been dispatched.`] },
+      { h: "Refunds", p: ["Approved refunds are returned to the original payment method through Razorpay. The time the bank takes to show the refund is outside our control.", "The specific conditions, time limits and any deductions are set by ConnectAtom and are being finalised. They will be confirmed in your order confirmation."] },
+    ],
+  },
+  shipping: {
+    title: "Shipping Policy", desc: "How ConnectAtom store orders are shipped, and what we confirm before dispatch.",
+    body: [
+      { h: "Delivery", p: ["Delivery areas, charges and delivery times are confirmed in your order confirmation. We do not promise a delivery date at checkout unless it is stated there."] },
+      { h: "Out of stock and unavailable items", p: ["Only items marked available can be ordered. If an item cannot be supplied after you order, we will tell you and refund what you paid for it."] },
+    ],
+  },
+  warranty: {
+    title: "Warranty and Disclaimers", desc: "What ConnectAtom does and does not state about product warranty, accuracy and alert delivery.",
+    body: [
+      { h: "Warranty", p: ["Warranty terms for each product are confirmed in writing with your quote or order. This page does not create a warranty by itself."] },
+      { h: "Readings and alerts", p: ["ConnectAtom is a monitoring aid. Readings are indicative unless a probe has a calibration record, and alerts depend on power, networks and third-party messaging services. See the Terms of Service."] },
     ],
   },
 };

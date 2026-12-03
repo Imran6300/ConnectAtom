@@ -31,6 +31,7 @@ const STATIC_PAGES: [string, string, string, string][] = [
   ["/about", "company", "About", "2026-11-22"], ["/contact", "company", "Contact", "2026-11-22"], ["/partners", "company", "Partners", "2026-11-22"],
   ["/tools", "hub", "Tools", "2026-11-22"], ["/services", "hub", "Services", "2026-11-28"], ["/solutions", "hub", "IoT solutions", "2026-11-28"], ["/pilot", "company", "Paid 30-day pilot", "2026-11-28"], ["/tools/spoilage-cost-calculator", "tool", "Spoilage cost calculator", "2026-11-22"],
   ["/legal/privacy", "legal", "Privacy policy", "2026-11-22"], ["/legal/terms", "legal", "Terms of service", "2026-11-22"],
+  ["/legal/refunds", "legal", "Refund and cancellation policy", "2026-12-03"], ["/legal/shipping", "legal", "Shipping policy", "2026-12-03"], ["/legal/warranty", "legal", "Warranty and disclaimers", "2026-12-03"],
 ];
 
 export type Site = ReturnType<typeof buildSite>;

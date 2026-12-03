@@ -34,7 +34,7 @@ export async function Footer() {
         </div>
         <div className="grid content-start gap-8">
           <nav aria-label="Company"><H>Company</H><ul><L href="/how-it-works">How it works</L><L href="/pilot">Pilot terms</L><L href="/pricing">Pricing</L><L href="/security">Security</L><L href="/about">About</L><L href="/partners">Partners</L><L href="/contact">Contact</L></ul></nav>
-          <nav aria-label="Legal"><H>Legal</H><ul><L href="/legal/privacy">Privacy policy</L><L href="/legal/terms">Terms of service</L><L href="/login">Sign in</L><ConsentSettingsLink /></ul></nav>
+          <nav aria-label="Legal"><H>Legal</H><ul><L href="/legal/privacy">Privacy policy</L><L href="/legal/terms">Terms of service</L><L href="/legal/refunds">Refunds and cancellation</L><L href="/legal/shipping">Shipping</L><L href="/legal/warranty">Warranty and disclaimers</L><L href="/login">Sign in</L><ConsentSettingsLink /></ul></nav>
         </div>
       </div>
       <div className="container-x grid gap-8 border-t py-10 sm:grid-cols-3" style={{ borderColor: "var(--border)" }}>

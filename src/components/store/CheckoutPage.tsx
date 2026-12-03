@@ -6,6 +6,7 @@ import { useCart } from "./CartProvider";
 import { TotalsBox } from "./CartPage";
 import { Band } from "@/components/ui/primitives";
 import { api, toApiError } from "@/lib/api";
+import { SITE } from "@/lib/site";
 import { createCheckout, getConfig, loadRazorpay, newKey, verifyPayment, type CheckoutInput } from "@/lib/store/client";
 import { inr } from "@/lib/store/format";
 import { trackEvent } from "@/lib/analytics";
@@ -43,6 +44,7 @@ export function CheckoutPage() {
   const [cfg, setCfg] = useState<StoreConfig | null>(null);
   const [cust, setCust] = useState({ name: "", email: "", phone: "" });
   const [ship, setShip] = useState<Address>(blank); const [bill, setBill] = useState<Address>(blank); const [same, setSame] = useState(true); const [gstin, setGstin] = useState("");
+  const [terms, setTerms] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({}); const [msg, setMsg] = useState(""); const [busy, setBusy] = useState(false); const [paying, setPaying] = useState(false);
 
   useEffect(() => { getConfig().then(setCfg).catch(() => setCfg(null)); }, []);
@@ -70,9 +72,10 @@ export function CheckoutPage() {
   async function pay(e: React.FormEvent) {
     e.preventDefault(); setMsg("");
     if (!validate()) { setMsg("Please check the highlighted fields."); return; }
+    if (!terms) { setMsg("Please tick the box to accept the Terms, Refund and Shipping policies before paying."); return; }
     setBusy(true);
     try {
-      const body: CheckoutInput = { customer: { name: cust.name.trim(), email: cust.email.trim(), phone: cust.phone.trim() }, shippingAddress: clean(ship), billingSameAsShipping: same, ...(same ? {} : { billingAddress: clean(bill) }), ...(gstin.trim() ? { gstin: gstin.trim().toUpperCase() } : {}) };
+      const body: CheckoutInput = { customer: { name: cust.name.trim(), email: cust.email.trim(), phone: cust.phone.trim() }, shippingAddress: clean(ship), billingSameAsShipping: same, ...(same ? {} : { billingAddress: clean(bill) }), ...(gstin.trim() ? { gstin: gstin.trim().toUpperCase() } : {}), termsAccepted: true, termsVersion: SITE.noticeVersion };
       const co = await createCheckout(body, keyFor());
       trackEvent("begin_checkout", { value: co.payment.amountPaise / 100, currency: "INR" });
       if (co.alreadyPaid) return done(co);
@@ -134,7 +137,8 @@ export function CheckoutPage() {
           <TotalsBox t={cart.totals} />
           {msg && <p className={msg.startsWith("Confirming") ? "text-sm" : "field-error"} role="alert">{msg}</p>}
           <button className="btn btn-primary w-full" type="submit" disabled={busy || paying || !!off || !cart.checkoutReady}>{busy ? "Preparing payment..." : paying ? "Payment window open..." : `Pay ${inr(cart.totals.totalPaise)}`}</button>
-          <p className="text-xs" style={{ color: "var(--text-muted)" }}>Payments are processed by Razorpay. ConnectAtom never sees your card details. The amount you pay is calculated by our server from current prices; it is shown here for your information. By paying you accept our <Link href="/legal/terms">Terms</Link>.</p>
+          <p className="text-xs" style={{ color: "var(--text-muted)" }}>Payments are processed by Razorpay. ConnectAtom never sees your card details. The amount you pay is calculated by our server from current prices; it is shown here for your information.</p>
+          <label className="flex items-start gap-2 text-sm"><input type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-1" /><span>I accept the <Link href="/legal/terms">Terms</Link>, <Link href="/legal/refunds">Refund &amp; cancellation</Link> and <Link href="/legal/shipping">Shipping</Link> policies.</span></label>
         </aside>
       </form>
     </Band>

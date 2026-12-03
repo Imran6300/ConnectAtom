@@ -8,7 +8,7 @@ export const addToCart = async (productId: string, qty: number) => (await api.po
 export const setCartQty = async (productId: string, qty: number) => (await api.patch<CartView>(`/store/cart/items/${productId}`, { qty })).data;
 export const removeFromCart = async (productId: string) => (await api.delete<CartView>(`/store/cart/items/${productId}`)).data;
 
-export type CheckoutInput = { customer: { name: string; email: string; phone: string }; shippingAddress: Address; billingSameAsShipping: boolean; billingAddress?: Address; gstin?: string };
+export type CheckoutInput = { customer: { name: string; email: string; phone: string }; shippingAddress: Address; billingSameAsShipping: boolean; billingAddress?: Address; gstin?: string; termsAccepted: boolean; termsVersion: string };
 export const createCheckout = async (body: CheckoutInput, idempotencyKey: string) => (await api.post<CheckoutPayload>("/store/checkout", body, { headers: { "Idempotency-Key": idempotencyKey } })).data;
 export const verifyPayment = async (b: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }, accessToken?: string) =>
   (await api.post<{ result: string; order: PublicOrder }>("/store/payments/verify", { ...b, ...(accessToken ? { accessToken } : {}) })).data;
