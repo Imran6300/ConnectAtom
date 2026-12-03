@@ -12,7 +12,7 @@ export async function getServerSession(): Promise<Session | null> {
   const token = (await cookies()).get("ca_token")?.value;
   if (!token) return null;
   try {
-    const res = await fetch(`${process.env.BACKEND_URL ?? "http://localhost:5000"}/api/auth/me`, { headers: { cookie: `ca_token=${token}` }, cache: "no-store" });
+    const res = await fetch(`${process.env.BACKEND_URL ?? (process.env.NODE_ENV === "production" ? "https://api.connectatom.com" : "http://localhost:5000")}/api/auth/me`, { headers: { cookie: `ca_token=${token}` }, cache: "no-store" });
     return res.ok ? ((await res.json()) as Session) : null;
   } catch { return null; }
 }

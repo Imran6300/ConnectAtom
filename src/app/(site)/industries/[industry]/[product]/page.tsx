@@ -47,7 +47,7 @@ export default async function PairPage({ params }: P) {
           <div className="prose-ca">
             <SectionHead title={`The problem in ${i.name.toLowerCase()}`} /><p>{f.problem}</p>
             <h2>How it is set up</h2><p>{f.setup}</p>
-            {f.thresholds && <><h2>Default alert rules</h2><div className="overflow-x-auto"><table className="table-ca"><thead><tr><th>What</th><th>Rule</th></tr></thead><tbody>{f.thresholds.map((t) => <tr key={t.label}><td>{t.label}</td><td>{t.rule}</td></tr>)}</tbody></table></div></>}
+            {f.thresholds && <><h2>Default alert rules</h2><div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table"><table className="table-ca"><thead><tr><th>What</th><th>Rule</th></tr></thead><tbody>{f.thresholds.map((t) => <tr key={t.label}><td>{t.label}</td><td>{t.rule}</td></tr>)}</tbody></table></div></>}
             {f.failureScenario && <><h2>A typical failure</h2><p>{f.failureScenario}</p></>}
             {f.hardwareVariant && <><h2>Recommended hardware</h2><p>{f.hardwareVariant}</p></>}
             {f.installNotes && <p><b>Install notes.</b> {f.installNotes}</p>}

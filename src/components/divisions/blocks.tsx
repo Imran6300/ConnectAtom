@@ -23,7 +23,7 @@ export function ProcessSteps({ steps }: { steps: { title: string; body: string }
     <ol className="grid gap-4 md:grid-cols-2">
       {steps.map((s, i) => (
         <li key={s.title} className="card">
-          <p className="mono mb-2 text-xs" style={{ color: "var(--accent-graphic)" }}>Step {i + 1}</p>
+          <p className="mono mb-2 text-xs" style={{ color: "var(--accent)" }}>Step {i + 1}</p>
           <h3 className="!text-[1.05rem]">{s.title}</h3><p className="text-[0.95rem]">{s.body}</p>
         </li>
       ))}

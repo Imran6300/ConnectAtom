@@ -79,7 +79,7 @@ export function ProductCard({ p, note }: { p: Product; note?: string }) {
 export function SpecTable({ p }: { p: Product }) {
   const groups = Array.from(new Set(p.specs.map((x) => x.group ?? "General")));
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
       <table className="table-ca min-w-[560px]">
         <thead><tr><th>Specification</th><th>Value</th><th>Status</th></tr></thead>
         <tbody>
@@ -132,7 +132,7 @@ export function FaqBlock({ faqs, title = "Questions" }: { faqs: Faq[]; title?: s
 export function PlanTable({ compact }: { compact?: boolean }) {
   const keys = Object.keys(PLANS[0].rows);
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
       <table className="table-ca min-w-[640px]">
         <thead><tr><th></th>{PLANS.map((p) => <th key={p.key}>{p.name}</th>)}</tr></thead>
         <tbody>

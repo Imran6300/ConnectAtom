@@ -33,7 +33,7 @@ export const TitleBody = ({ items, cols = 2 }: { items: { title: string; body: s
   <ul className={`grid gap-4 ${cols === 3 ? "md:grid-cols-3" : cols === 2 ? "md:grid-cols-2" : ""}`}>
     {items.map((x, i) => (
       <li key={x.title} className="card hover-lift">
-        <p className="mono mb-2 text-xs" style={{ color: "var(--accent-graphic)" }}>{String(i + 1).padStart(2, "0")}</p>
+        <p className="mono mb-2 text-xs" style={{ color: "var(--accent)" }}>{String(i + 1).padStart(2, "0")}</p>
         <h3 className="!text-[1.05rem]">{x.title}</h3>
         <p className="text-[0.95rem]">{x.body}</p>
       </li>

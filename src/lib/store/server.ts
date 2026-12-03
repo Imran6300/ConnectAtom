@@ -1,7 +1,8 @@
 import type { ApiCategory, ApiProduct } from "./types";
 
 // Server-side reads of the public store API (no cookies, cacheable). BACKEND_URL is the same variable used for session checks.
-const BASE = () => `${process.env.BACKEND_URL ?? "http://localhost:5000"}/api/store`;
+// In production the default is the real API host, so a missing BACKEND_URL can never make the site call localhost.
+const BASE = () => `${process.env.BACKEND_URL ?? (process.env.NODE_ENV === "production" ? "https://api.connectatom.com" : "http://localhost:5000")}/api/store`;
 export class StoreUnavailable extends Error {}
 
 async function get<T>(path: string, revalidate = 60): Promise<T | null> {

@@ -34,7 +34,7 @@ export function StoreProductCard({ p, category }: { p: StoreProduct; category?: 
 export function StoreSpecTable({ specs }: { specs: StoreProduct["specs"] }) {
   if (!specs.length) return <p className="card">Specifications will be published once they are verified from the datasheet or measured. We do not estimate them.</p>;
   return (
-    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="py-2 pr-4">Specification</th><th className="py-2 pr-4">Value</th><th className="py-2">Source</th></tr></thead>
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table"><table className="w-full text-left text-sm"><thead><tr><th className="py-2 pr-4">Specification</th><th className="py-2 pr-4">Value</th><th className="py-2">Source</th></tr></thead>
       <tbody>{specs.map((s) => <tr key={s.label} className="border-t" style={{ borderColor: "var(--border)" }}><th scope="row" className="py-2 pr-4 font-medium">{s.label}</th><td className="py-2 pr-4">{s.value}</td><td className="py-2 capitalize">{s.source}</td></tr>)}</tbody></table></div>
   );
 }
