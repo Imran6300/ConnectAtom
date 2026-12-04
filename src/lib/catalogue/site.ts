@@ -25,7 +25,7 @@ export const wordCount = (o: unknown) => flat(o).join(" ").split(/\s+/).filter(B
 const maxDate = (xs: string[], fallback = "2026-11-26") => xs.length ? xs.reduce((a, b) => (a > b ? a : b)).slice(0, 10) : fallback;
 const inter = <T,>(a: T[], b: T[]) => a.filter((x) => b.includes(x)).length;
 
-const STATIC_PAGES: [string, string, string, string][] = [
+export const STATIC_PAGES: [string, string, string, string][] = [
   ["/", "home", "Home", "2026-11-26"], ["/products", "hub", "Products", ""], ["/industries", "hub", "Industries", ""], ["/applications", "hub", "Applications", ""], ["/resources", "hub", "Resources", ""],
   ["/pricing", "company", "Pricing", "2026-11-26"], ["/how-it-works", "company", "How it works", "2026-11-26"], ["/security", "company", "Security", "2026-11-22"],
   ["/about", "company", "About", "2026-11-22"], ["/contact", "company", "Contact", "2026-11-22"], ["/partners", "company", "Partners", "2026-11-22"],
