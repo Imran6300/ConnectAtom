@@ -114,6 +114,7 @@ export const ProductSchema = z.object({
   images: z.object({ hero: ImageSchema.optional(), gallery: z.array(ImageSchema) }),
   missing: z.array(z.string()), // information NOT yet supplied. Shown to the founder in the audit report, never invented.
   reviewedAt: isoDate.optional(),
+  publishedAt: isoDate.optional(), // editorial publication date; present on the 12 products written in the 2026-11-24 batch, absent (never invented) on the others
   ...Meta,
 });
 export type Product = z.infer<typeof ProductSchema>;

@@ -96,7 +96,9 @@ export const FaqsSchema = z.object({ items: z.array(faq).min(1) }).strict();
 
 const CONFIG_VALUE: Record<ConfigKey, z.ZodTypeAny> = { brand: BrandSchema, plans: PlansSchema, "faqs.general": FaqsSchema, navigation: NavigationSchema };
 export const SiteConfigSchema = z.object({
-  key: z.enum(CONFIG_KEYS), status: z.enum(STATUSES), updatedAt: isoDate, value: z.unknown(),
+  // updatedAt is the date of the last real content edit. It is OPTIONAL: a config record whose source never recorded an edit date carries none,
+  // rather than a made-up one. The moment a record is edited, the editor sets it. (Import time is separate metadata: createdAt / modifiedAt / seedVersion in the database.)
+  key: z.enum(CONFIG_KEYS), status: z.enum(STATUSES), updatedAt: isoDate.optional(), value: z.unknown(),
 }).strict().superRefine((c, ctx) => {
   const r = CONFIG_VALUE[c.key].safeParse(c.value);
   if (!r.success) for (const i of r.error.issues) ctx.addIssue({ code: "custom", message: i.message, path: ["value", ...i.path] });

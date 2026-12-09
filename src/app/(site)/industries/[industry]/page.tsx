@@ -12,6 +12,7 @@ import { ImageSlot } from "@/components/sector/ImageSlot";
 import { Band, ButtonLink, SectionHead, TitleBody } from "@/components/ui/primitives";
 import { CtaBand, FaqBlock, ProductCard } from "@/components/marketing/blocks";
 import { ApplicationCard, Checklist, Grid, IndustryCard, ResourceCard, Toc } from "@/components/marketing/linkcards";
+import { showSourcesNotice } from "@/lib/catalogue/industry-notice";
 
 export const revalidate = 3600;
 export const dynamicParams = true;
@@ -81,7 +82,7 @@ export default async function IndustryPage({ params }: P) {
           </Band>
           <Band id="checklist" className="!px-0">
             <SectionHead eyebrow="Checklist" title="Before you install" /><Checklist items={i.checklist} />
-            {i.sourcesNeeded.length > 0 && <p className="mt-4 text-xs" style={{ color: "var(--text-muted)" }}>Rules and standards differ by state and by licence. We do not state them here without a citation. Check the current rules for your site with your regulator or auditor.</p>}
+            {showSourcesNotice(i) && <p className="mt-4 text-xs" style={{ color: "var(--text-muted)" }}>Rules and standards differ by state and by licence. We do not state them here without a citation. Check the current rules for your site with your regulator or auditor.</p>}
           </Band>
           <Band id="faq" className="!px-0"><FaqBlock faqs={i.faqs} title={`${i.name}: frequently asked questions`} /></Band>
           <Band id="related" className="!px-0">
